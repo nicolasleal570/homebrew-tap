@@ -1,24 +1,22 @@
-# Style and audit for every cask on each push and pull request.
+# Style and audit for every cask on each push to main and each pull request.
+# Same setup as the workflow `brew tap-new` generates: setup-homebrew taps this checkout as
+# nicolasleal570/tap, and test-bot checks the whole tap (passes while Casks/ is empty).
 name: check
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
-  casks:
+  tap-syntax:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Tap this checkout
-        run: |
-          brew update-reset >/dev/null || true
-          brew tap nicolasleal570/tap "$GITHUB_WORKSPACE"
-      - name: Style
-        run: brew style --cask Casks/
-      - name: Audit
-        run: |
-          shopt -s nullglob
-          for cask in Casks/*.rb; do
-            brew audit --cask --strict --online "nicolasleal570/tap/$(basename "$cask" .rb)"
-          done
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - run: brew test-bot --only-cleanup-before
+
+      - name: Style and audit
+        run: brew test-bot --only-tap-syntax
