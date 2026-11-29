@@ -1,0 +1,24 @@
+# Style and audit for every cask on each push and pull request.
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  casks:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tap this checkout
+        run: |
+          brew update-reset >/dev/null || true
+          brew tap nicolasleal570/tap "$GITHUB_WORKSPACE"
+      - name: Style
+        run: brew style --cask Casks/
+      - name: Audit
+        run: |
+          shopt -s nullglob
+          for cask in Casks/*.rb; do
+            brew audit --cask --strict --online "nicolasleal570/tap/$(basename "$cask" .rb)"
+          done
