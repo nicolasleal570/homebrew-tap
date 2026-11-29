@@ -4,7 +4,7 @@ cask "wispbar" do
 
   url "https://github.com/nicolasleal570/wispbar/releases/download/v#{version}/Wispbar-#{version}.zip"
   name "Wispbar"
-  desc "Keyboard-first launcher: apps, files, clipboard, snippets and windows from one line"
+  desc "Keyboard-first launcher for apps, files, clipboard, snippets and windows"
   homepage "https://github.com/nicolasleal570/wispbar"
 
   # Wispbar updates itself (Settings › General › Updates); brew upgrade leaves it alone
