@@ -1,6 +1,6 @@
 cask "wispbar" do
-  version "0.1.0"
-  sha256 "e01bb4c56153bd06be1bd7dac6e39fa017b25bb5b7ca3f5b8cf7e0f1335f13e8"
+  version "0.1.1"
+  sha256 "c63183f3b832024869d1624452f5da0b187ac0a35c5ddcd1b13d64b06dc114b0"
 
   url "https://github.com/nicolasleal570/wispbar/releases/download/v#{version}/Wispbar-#{version}.zip"
   name "Wispbar"
